@@ -663,7 +663,7 @@ function renderGroup(g) {
       ${g.items.map((item) => {
         const mediaSrc = assetUrl(repairMojibake(item.src));
         const media = isVideo(item.src)
-          ? `<video src="${mediaSrc}" autoplay muted loop playsinline webkit-playsinline webkit-playsinline preload="auto"></video>`
+          ? `<video src="${mediaSrc}" autoplay muted loop playsinline webkit-playsinline preload="auto"></video>`
           : `<img src="${mediaSrc}" alt="${groupLabel}"${previewLoading} onclick="lbOpen(${grpIdx},${imgIdx++})">`;
         return item.caption ? `<div><div class="process-video-label">${item.caption}</div>${media}</div>` : media;
       }).join('')}
