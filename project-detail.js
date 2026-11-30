@@ -525,6 +525,44 @@ const assetUrl = src => {
   catch { return encodeURI(value); }
 };
 
+function initInlineAutoplayVideos(root) {
+  if (!root) return;
+  const videos = root.querySelectorAll('video[autoplay]');
+  const tryPlay = (video) => {
+    if (document.visibilityState !== 'visible') return;
+    video.muted = true;
+    video.defaultMuted = true;
+    video.playsInline = true;
+    const playAttempt = video.play();
+    if (playAttempt && typeof playAttempt.catch === 'function') {
+      playAttempt.catch(() => {
+        // Safari can block autoplay based on visitor or device settings.
+        // Reveal native controls so the clip remains playable with a tap.
+        video.controls = true;
+      });
+    }
+  };
+
+  videos.forEach(video => {
+    video.muted = true;
+    video.defaultMuted = true;
+    video.playsInline = true;
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) tryPlay(video);
+        });
+      }, { threshold: 0.15 });
+      observer.observe(video);
+    } else {
+      tryPlay(video);
+    }
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') tryPlay(video);
+    });
+  });
+}
+
 function renderGroup(g) {
   const groupLabel = repairMojibake(g.group || '');
   if (g.type === 'youtube-lyrics') {
@@ -625,7 +663,7 @@ function renderGroup(g) {
       ${g.items.map((item) => {
         const mediaSrc = assetUrl(repairMojibake(item.src));
         const media = isVideo(item.src)
-          ? `<video src="${mediaSrc}" autoplay muted loop playsinline preload="auto"></video>`
+          ? `<video src="${mediaSrc}" autoplay muted loop playsinline webkit-playsinline preload="auto"></video>`
           : `<img src="${mediaSrc}" alt="${groupLabel}"${previewLoading} onclick="lbOpen(${grpIdx},${imgIdx++})">`;
         return item.caption ? `<div><div class="process-video-label">${item.caption}</div>${media}</div>` : media;
       }).join('')}
@@ -776,6 +814,9 @@ function renderProject(idx) {
   } else {
     procEl.innerHTML = '';
   }
+
+  initInlineAutoplayVideos(loopEl);
+  initInlineAutoplayVideos(procEl);
 
   updateMoreProjects(idx);
 
