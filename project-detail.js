@@ -663,7 +663,7 @@ function renderGroup(g) {
       ${g.items.map((item) => {
         const mediaSrc = assetUrl(repairMojibake(item.src));
         const media = isVideo(item.src)
-          ? `<video src="${mediaSrc}" autoplay muted loop playsinline webkit-playsinline preload="auto"></video>`
+          ? `<video src="${mediaSrc}" autoplay muted loop playsinline webkit-playsinline webkit-playsinline preload="auto"></video>`
           : `<img src="${mediaSrc}" alt="${groupLabel}"${previewLoading} onclick="lbOpen(${grpIdx},${imgIdx++})">`;
         return item.caption ? `<div><div class="process-video-label">${item.caption}</div>${media}</div>` : media;
       }).join('')}
@@ -774,7 +774,7 @@ function renderProject(idx) {
   if (p.loopVideos && p.loopVideos.length) {
     loopEl.innerHTML = `<div class="process-section-label" style="margin-bottom:20px">Final clips</div>
       <div class="detail-loop-videos${p.loopVideos.length > 3 ? ' detail-loop-videos--many' : ''}">${p.loopVideos.map(src =>
-        `<video src="${assetUrl(repairMojibake(src))}" autoplay muted loop playsinline preload="auto"></video>`
+        `<video src="${assetUrl(repairMojibake(src))}" autoplay muted loop playsinline webkit-playsinline preload="auto"></video>`
       ).join('')}</div>`;
   } else {
     loopEl.innerHTML = '';
