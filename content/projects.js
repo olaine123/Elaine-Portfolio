@@ -751,22 +751,22 @@ window.PORTFOLIO_PROJECTS = [
         "cols": 3,
         "items": [
           {
-            "src": "Project file/Everything Evertwhere All At Once Main Title Sequence/1795402807811-IMG_4190.heic"
+            "src": "Project file/Everything Evertwhere All At Once Main Title Sequence/1795402807811-IMG_4190.jpg"
           },
           {
-            "src": "Project file/Everything Evertwhere All At Once Main Title Sequence/1795402847363-IMG_4208.HEIC"
+            "src": "Project file/Everything Evertwhere All At Once Main Title Sequence/1795402847363-IMG_4208.jpg"
           },
           {
-            "src": "Project file/Everything Evertwhere All At Once Main Title Sequence/1795402942200-IMG_4212.heic"
+            "src": "Project file/Everything Evertwhere All At Once Main Title Sequence/1795402942200-IMG_4212.jpg"
           },
           {
-            "src": "Project file/Everything Evertwhere All At Once Main Title Sequence/1795402874929-IMG_4214.heic"
+            "src": "Project file/Everything Evertwhere All At Once Main Title Sequence/1795402874929-IMG_4214.jpg"
           },
           {
-            "src": "Project file/Everything Evertwhere All At Once Main Title Sequence/1795402883171-IMG_4224.HEIC"
+            "src": "Project file/Everything Evertwhere All At Once Main Title Sequence/1795402883171-IMG_4224.jpg"
           },
           {
-            "src": "Project file/Everything Evertwhere All At Once Main Title Sequence/1795402890877-IMG_4228.HEIC"
+            "src": "Project file/Everything Evertwhere All At Once Main Title Sequence/1795402890877-IMG_4228.jpg"
           }
         ],
         "mobileCols": 2
