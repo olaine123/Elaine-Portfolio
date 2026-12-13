@@ -21,7 +21,7 @@ window.PORTFOLIO_PROJECTS = [
         "v": "USA"
       }
     ],
-    "thumb": "Project file/NEW YORK PULSE/Styleframe06.jpg",
+    "thumb": "Project file/NEW YORK PULSE/Styleframe06.thumb.webp",
     "illustration": "Project file/NEW YORK PULSE/apple.png.webp",
     "processGroups": [
       {
@@ -84,7 +84,7 @@ window.PORTFOLIO_PROJECTS = [
             "src": "Project file/NEW YORK PULSE/styleframe05.jpg"
           },
           {
-            "src": "Project file/NEW YORK PULSE/Styleframe06.jpg"
+            "src": "Project file/NEW YORK PULSE/Styleframe06.thumb.webp"
           },
           {
             "src": "Project file/NEW YORK PULSE/Styleframe07.jpg"
@@ -125,7 +125,7 @@ window.PORTFOLIO_PROJECTS = [
         "v": "USA"
       }
     ],
-    "thumb": "Project file/The Milky Way Home/Styleframe/Frame-06.jpg",
+    "thumb": "Project file/The Milky Way Home/Styleframe/Frame-06.thumb.webp",
     "processGroups": [
       {
         "layout": "two-col",
@@ -229,7 +229,7 @@ window.PORTFOLIO_PROJECTS = [
             "src": "Project file/The Milky Way Home/Styleframe/Frame-05.jpg"
           },
           {
-            "src": "Project file/The Milky Way Home/Styleframe/Frame-06.jpg"
+            "src": "Project file/The Milky Way Home/Styleframe/Frame-06.thumb.webp"
           },
           {
             "src": "Project file/The Milky Way Home/Styleframe/Frame-07.jpg"
@@ -279,7 +279,7 @@ window.PORTFOLIO_PROJECTS = [
         "v": "Taiwan"
       }
     ],
-    "thumb": "Project file/THE GOOD, THE BAD, and THE UGLY/thumbnail.webp",
+    "thumb": "Project file/THE GOOD, THE BAD, and THE UGLY/thumbnail.thumb.webp",
     "thumbZoom": true,
     "processGroups": [
       {
@@ -462,7 +462,7 @@ window.PORTFOLIO_PROJECTS = [
         "v": "USA"
       }
     ],
-    "thumb": "Project file/The Geometry of Logic - Adelphi/Adelphi kinetic specimen.png",
+    "thumb": "Project file/The Geometry of Logic - Adelphi/Adelphi kinetic specimen.thumb.webp",
     "processGroups": [
       {
         "type": "text",
@@ -562,7 +562,7 @@ window.PORTFOLIO_PROJECTS = [
         "v": "USA"
       }
     ],
-    "thumb": "Project file/Oreo/Styleframe/Artboard 5.png",
+    "thumb": "Project file/Oreo/Styleframe/Artboard 5.thumb.webp",
     "processGroups": [
       {
         "type": "youtube-lyrics",
@@ -645,7 +645,7 @@ window.PORTFOLIO_PROJECTS = [
             "src": "Project file/Oreo/Styleframe/Artboard 4.png"
           },
           {
-            "src": "Project file/Oreo/Styleframe/Artboard 5.png"
+            "src": "Project file/Oreo/Styleframe/Artboard 5.thumb.webp"
           },
           {
             "src": "Project file/Oreo/Styleframe/Artboard 6.png"
@@ -731,7 +731,7 @@ window.PORTFOLIO_PROJECTS = [
         "v": "USA"
       }
     ],
-    "thumb": "Project file/Everything Evertwhere All At Once Main Title Sequence/1795402613879-Frame_20.jpg",
+    "thumb": "Project file/Everything Evertwhere All At Once Main Title Sequence/1795402613879-Frame_20.thumb.webp",
     "processGroups": [
       {
         "group": "Initial Styleframe Design",
@@ -868,7 +868,7 @@ window.PORTFOLIO_PROJECTS = [
         "v": "USA"
       }
     ],
-    "thumb": "Project file/Aesop Tacit  Spec Fragrance Film/1795626447371-Motivated by Light _09.jpg",
+    "thumb": "Project file/Aesop Tacit  Spec Fragrance Film/1795626447371-Motivated by Light _09.thumb.webp",
     "processGroups": [
       {
         "group": "Behind The Scene",
@@ -943,7 +943,7 @@ window.PORTFOLIO_PROJECTS = [
         "v": "USA"
       }
     ],
-    "thumb": "Project file/Nike Sneaker Projection/Thumbnail.png",
+    "thumb": "Project file/Nike Sneaker Projection/Thumbnail.thumb.webp",
     "processGroups": [
       {
         "group": "Moodboard",
@@ -998,11 +998,11 @@ window.PORTFOLIO_PROJECTS = [
       "Project file/7 kinds of rest/Styleframe/01.jpg",
       "Project file/7 kinds of rest/Styleframe/02.jpg",
       "Project file/7 kinds of rest/Styleframe/03.jpg",
-      "Project file/7 kinds of rest/Styleframe/04.jpg",
+      "Project file/7 kinds of rest/Styleframe/04.thumb.webp",
       "Project file/7 kinds of rest/Styleframe/05.jpg",
       "Project file/7 kinds of rest/Styleframe/06.jpg"
     ],
-    "thumb": "Project file/7 kinds of rest/Styleframe/04.jpg",
+    "thumb": "Project file/7 kinds of rest/Styleframe/04.thumb.webp",
     "desc": "Based on Dr. Saundra Dalton-Smith's book <em>Sacred Rest</em>, this project explores the different forms of rest people may need, beginning with mental and emotional rest. I translated these invisible forms of exhaustion into a visual essay through quiet compositions, layered imagery, and a restrained visual rhythm.",
     "specs": [
       {
@@ -1098,7 +1098,7 @@ window.PORTFOLIO_PROJECTS = [
             "src": "Project file/7 kinds of rest/Styleframe/03.jpg"
           },
           {
-            "src": "Project file/7 kinds of rest/Styleframe/04.jpg"
+            "src": "Project file/7 kinds of rest/Styleframe/04.thumb.webp"
           },
           {
             "src": "Project file/7 kinds of rest/Styleframe/05.jpg"
@@ -1219,7 +1219,7 @@ window.PORTFOLIO_PROJECTS = [
         "v": "USA"
       }
     ],
-    "thumb": "Project file/From 1 to Many The Shared Breath/cover.jpg",
+    "thumb": "Project file/From 1 to Many The Shared Breath/cover.thumb.webp",
     "processGroups": [
       {
         "group": "LED Test",
@@ -1254,10 +1254,10 @@ window.PORTFOLIO_PROJECTS = [
       "Project file/World Athletics/Styleframe/Styleframe 5.jpg",
       "Project file/World Athletics/Styleframe/Styleframe 6.jpg",
       "Project file/World Athletics/Styleframe/Styleframe 7.jpg",
-      "Project file/World Athletics/Styleframe/Styleframe 8.jpg",
+      "Project file/World Athletics/Styleframe/Styleframe 8.thumb.webp",
       "Project file/World Athletics/Styleframe/Styleframe 9.jpg"
     ],
-    "thumb": "Project file/World Athletics/Styleframe/Styleframe 8.jpg",
+    "thumb": "Project file/World Athletics/Styleframe/Styleframe 8.thumb.webp",
     "desc": "This motion piece focuses on the details of an athlete's sprint. Slow-motion imagery amplifies subtle movements, while high-speed kinetic lines convey the force and momentum behind each stride. World Athletics becomes more than a race on the track. It celebrates human strength, discipline, and potential.",
     "specs": [
       {
@@ -1332,7 +1332,7 @@ window.PORTFOLIO_PROJECTS = [
             "src": "Project file/World Athletics/Styleframe/Styleframe 7.jpg"
           },
           {
-            "src": "Project file/World Athletics/Styleframe/Styleframe 8.jpg"
+            "src": "Project file/World Athletics/Styleframe/Styleframe 8.thumb.webp"
           },
           {
             "src": "Project file/World Athletics/Styleframe/Styleframe 9.jpg"
@@ -1641,7 +1641,7 @@ window.PORTFOLIO_PROJECTS = [
         "v": "USA"
       }
     ],
-    "thumb": "Project file/SportingJAX Sports Motion Brending/SportingJAX Sports Motion Brending.png",
+    "thumb": "Project file/SportingJAX Sports Motion Brending/SportingJAX Sports Motion Brending.thumb.webp",
     "processGroups": [
       {
         "group": "Final Bento Box",
