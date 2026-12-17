@@ -30,14 +30,23 @@
     return dynamic ? dynamic[1] : '';
   }
 
-  // Keep project identity in the page URL while discarding arbitrary query
-  // strings and fragments that could contain personal information.
+  // Keep the project ID and documented campaign identifiers; discard other URL data.
   function safePageLocation() {
     const url = new URL(window.location.href);
     const project = url.searchParams.get('project');
-    const query = /\/work-template\.html$/.test(url.pathname) && /^project-\d{1,80}$/.test(project || '')
-      ? '?project=' + encodeURIComponent(project) : '';
-    return url.origin + url.pathname + query;
+    const query = new URLSearchParams();
+
+    if (/\/work-template\.html$/.test(url.pathname) && /^project-\d{1,80}$/.test(project || '')) {
+      query.set('project', project);
+    }
+
+    for (const name of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content']) {
+      const value = url.searchParams.get(name);
+      if (value && /^[a-zA-Z0-9][a-zA-Z0-9_-]{0,99}$/.test(value)) query.set(name, value);
+    }
+
+    const search = query.toString();
+    return url.origin + url.pathname + (search ? '?' + search : '');
   }
 
   function safeReferrer() {
