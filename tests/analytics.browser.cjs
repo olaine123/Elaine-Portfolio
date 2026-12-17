@@ -39,8 +39,19 @@ async function clickWithoutNavigation(page, selector, mobile) {
       if (event.target.closest('a[href]')) event.preventDefault();
     }, true);
   });
-  if (mobile) await page.tap(selector);
-  else await page.click(selector);
+  if (mobile) {
+    await page.$eval(selector, link => link.scrollIntoView({ block: 'center', behavior: 'instant' }));
+    await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+    const point = await page.$eval(selector, link => {
+      const rect = link.getBoundingClientRect();
+      const x = rect.left + rect.width / 2, y = rect.top + rect.height / 2;
+      const hit = document.elementFromPoint(x, y);
+      return { x, y, hit: !!hit && link.contains(hit) };
+    });
+    assert.ok(point.hit, 'Mobile tap target is obscured: ' + selector);
+    await page.touchscreen.tap(point.x, point.y);
+    await new Promise(resolve => setTimeout(resolve, 350));
+  } else await page.click(selector);
 }
 
 async function main() {
