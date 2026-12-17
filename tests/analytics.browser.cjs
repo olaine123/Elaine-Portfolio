@@ -76,6 +76,7 @@ async function main() {
           link.href = '/resume.pdf';
           link.textContent = 'Resume';
           link.dataset.analyticsResume = '';
+          link.style.cssText = 'position:fixed;top:20px;left:20px;z-index:99999;display:block;padding:12px;background:white;color:black';
           document.querySelector('footer').appendChild(link);
         });
         await clickWithoutNavigation(page, '[data-analytics-resume]', viewport.isMobile);
