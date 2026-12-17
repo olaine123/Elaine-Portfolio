@@ -44,6 +44,7 @@ async function clickWithoutNavigation(page, selector, mobile) {
     }, true);
   });
   if (mobile) {
+    await page.evaluate(() => { window.__tapTrace = []; });
     await page.$eval(selector, link => link.scrollIntoView({ block: 'center', behavior: 'instant' }));
     await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
     const point = await page.$eval(selector, link => {
@@ -56,7 +57,7 @@ async function clickWithoutNavigation(page, selector, mobile) {
     await page.touchscreen.tap(point.x, point.y);
     await new Promise(resolve => setTimeout(resolve, 350));
     const trace = await page.evaluate(() => window.__tapTrace);
-    if (!trace.some(item => item[0] === 'click')) console.log('Touch trace', selector, JSON.stringify(trace));
+    console.log('Touch trace', selector, JSON.stringify(trace));
   } else await page.click(selector);
 }
 
