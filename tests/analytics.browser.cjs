@@ -60,7 +60,7 @@ async function main() {
     for (const viewport of viewports) {
       const page = await openPage(browser, viewport);
       for (const id of ids) {
-        await page.goto('https://elainecc.com/work-template.html?project=' + id + '&email=private%40example.com', { waitUntil: 'domcontentloaded' });
+        await page.goto('https://elainecc.com/work-template.html?project=' + id + '&utm_source=linkedin&utm_medium=social&utm_campaign=portfolio&utm_content=profile&email=private%40example.com#private%40example.com', { waitUntil: 'domcontentloaded' });
         let log = await events(page);
         const named = name => log.filter(item => item[0] === 'event' && item[1] === name);
         assert.equal(named('project_view').length, 1, id + ' project view');
@@ -68,7 +68,15 @@ async function main() {
         const configs = log.filter(item => item[0] === 'config');
         assert.equal(configs.length, 1);
         assert.equal(configs[0][1], 'G-KENVXXSRHL');
-        assert.ok(configs[0][2].page_location.includes('project=' + id));
+        const location = new URL(configs[0][2].page_location);
+        assert.deepEqual(Object.fromEntries(location.searchParams), {
+          project: id,
+          utm_source: 'linkedin',
+          utm_medium: 'social',
+          utm_campaign: 'portfolio',
+          utm_content: 'profile'
+        });
+        assert.equal(location.hash, '');
         assert.ok(!JSON.stringify(log).includes('private@example.com'));
         assert.equal(named('page_view').length, 0, 'page_view belongs to config');
         await clickWithoutNavigation(page, 'footer a[href^="mailto:"]', viewport.isMobile);
