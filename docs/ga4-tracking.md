@@ -14,7 +14,7 @@ Current contact links are in the site footer and project footer. `cta_location` 
 
 There is no public resume link or contact form in the current site. Add the real resume URL when available. A future `contact_submit` should be emitted only after the server confirms receipt.
 
-The tag and custom events are disabled on localhost, non-production hosts, admin paths, preview URLs and embedded frames. No link URL, email address, name or form contents are passed as custom parameters. The configured page location removes arbitrary query strings and fragments, retaining the generated project ID on the shared template. Referrers are reduced to their origin. This also removes campaign query parameters from the configured page location, so review attribution needs before merging.
+The tag and custom events are disabled on localhost, non-production hosts, admin paths, preview URLs and embedded frames. No link URL, email address, name or form contents are passed as custom parameters. The configured page location removes arbitrary query strings and fragments, retaining the generated project ID on the shared template. Referrers are reduced to their origin. The page location retains `utm_source`, `utm_medium`, `utm_campaign` and `utm_content` when the value is a campaign identifier of up to 100 ASCII letters, digits, underscores or hyphens, beginning with a letter or digit. Use values such as `linkedin`, `social`, `portfolio` and `profile`. In a fresh session on the approved test setup, open a tagged URL, verify the sanitized `page_location` in DebugView, then check Session source / medium and Session campaign in Traffic acquisition after processing. Use Session manual ad content to distinguish `profile` from `post`.
 
 ## GA4 setup after approval
 
