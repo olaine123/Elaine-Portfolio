@@ -35,16 +35,16 @@ async function clickWithoutNavigation(page, selector, mobile) {
   await page.evaluate(() => {
     if (window.__preventAnalyticsTestNavigation) return;
     window.__preventAnalyticsTestNavigation = true;
-    window.__tapTrace = [];
-    for (const type of ['pointerdown', 'touchstart', 'touchend', 'click']) {
-      window.addEventListener(type, event => window.__tapTrace.push([type, event.target.tagName, event.target.className]), true);
-    }
     window.addEventListener('click', event => {
       if (event.target.closest('a[href]')) event.preventDefault();
     }, true);
   });
   if (mobile) {
-    await page.evaluate(() => { window.__tapTrace = []; });
+    await page.evaluate(() => {
+      document.documentElement.style.scrollBehavior = 'auto';
+      document.querySelectorAll('img[loading="lazy"]').forEach(image => { image.loading = 'eager'; });
+    });
+    await page.waitForNetworkIdle({ idleTime: 500, timeout: 15000 });
     await page.$eval(selector, link => link.scrollIntoView({ block: 'center', behavior: 'instant' }));
     await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
     const point = await page.$eval(selector, link => {
@@ -56,8 +56,6 @@ async function clickWithoutNavigation(page, selector, mobile) {
     assert.ok(point.hit, 'Mobile tap target is obscured: ' + selector);
     await page.touchscreen.tap(point.x, point.y);
     await new Promise(resolve => setTimeout(resolve, 350));
-    const trace = await page.evaluate(() => window.__tapTrace);
-    console.log('Touch trace', selector, JSON.stringify(trace));
   } else await page.click(selector);
 }
 
