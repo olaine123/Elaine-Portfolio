@@ -1,0 +1,23 @@
+name: Analytics browser checks
+on:
+  pull_request:
+    paths:
+      - '**.html'
+      - 'portfolio-analytics.js'
+      - 'project-detail.js'
+      - 'content/projects.js'
+      - 'tests/analytics.browser.cjs'
+      - '.github/workflows/analytics-browser.yml'
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --ignore-scripts
+      - name: Run desktop and mobile browser checks
+        run: PUPPETEER_EXECUTABLE_PATH="$(command -v google-chrome)" node tests/analytics.browser.cjs

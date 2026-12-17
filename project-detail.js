@@ -925,7 +925,12 @@ document.addEventListener('mouseout', e => {
 /* global PROJECT_INDEX */
 const currentPage = window.location.pathname.split('/').pop() || 'index.html';
 const pageProjectIndex = projects.findIndex(project => String(project.page || '').split('?')[0] === currentPage);
-const requestedProject = typeof projectSlug !== 'undefined' && projectSlug
-  ? projects.findIndex(project => project.slug === projectSlug || project.page === `work-template.html?project=${projectSlug}`)
+const requestedProject = currentPage === 'work-template.html'
+  ? (typeof projectSlug !== 'undefined' && projectSlug
+    ? projects.findIndex(project => project.slug === projectSlug || project.page === `work-template.html?project=${projectSlug}`)
+    : -1)
   : pageProjectIndex;
 renderProject(requestedProject >= 0 ? requestedProject : (typeof PROJECT_INDEX !== 'undefined' && PROJECT_INDEX >= 0 ? PROJECT_INDEX : 0));
+if (requestedProject >= 0 && window.PortfolioAnalytics) {
+  window.PortfolioAnalytics.projectViewed(projects[requestedProject]);
+}
